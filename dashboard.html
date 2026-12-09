@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard – BioLab Virtual</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+</head>
+<body class="app-page">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon-sm">🧪</div>
+      <span class="brand-text">BioLab<b>Virtual</b></span>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="dashboard.html" class="nav-item active">
+        <span class="nav-icon">🏠</span><span class="nav-label">Dashboard</span>
+      </a>
+      <a href="materi.html" class="nav-item">
+        <span class="nav-icon">📖</span><span class="nav-label">Materi</span>
+      </a>
+      <a href="simulasi.html" class="nav-item">
+        <span class="nav-icon">🧪</span><span class="nav-label">Simulasi</span>
+      </a>
+      <a href="evaluasi.html" class="nav-item">
+        <span class="nav-icon">📝</span><span class="nav-label">Evaluasi</span>
+      </a>
+      <a href="profil.html" class="nav-item">
+        <span class="nav-icon">👤</span><span class="nav-label">Profil Siswa</span>
+      </a>
+    </nav>
+    <div class="sidebar-bottom">
+      <button class="btn-logout" onclick="logout()">
+        <span class="nav-icon">🚪</span><span class="nav-label">Logout</span>
+      </button>
+    </div>
+  </aside>
+
+  <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+  <!-- MAIN -->
+  <main class="main-content">
+    <header class="topbar">
+      <button class="hamburger" onclick="toggleSidebar()">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="topbar-title">🏠 Dashboard</div>
+      <div class="topbar-user">
+        <div class="user-avatar" id="userAvatar">A</div>
+        <div class="user-info">
+          <span class="user-name" id="topbarName">Siswa</span>
+          <span class="user-class" id="topbarClass">-</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="page-content">
+
+      <!-- GREETING BAR -->
+      <div class="greeting-bar">
+        <div class="greeting-left">
+          <span class="greeting-wave">👋</span>
+          <div>
+            <h2>Halo, <span id="greetName">Siswa</span>!</h2>
+            <p>Selamat datang di laboratorium virtual biodiesel</p>
+          </div>
+        </div>
+        <span class="greeting-badge">PIPAS · BioLab Virtual</span>
+      </div>
+
+      <!-- QUICK MENU -->
+      <div class="quick-menu">
+        <a href="materi.html" class="qm-card featured">
+          <div class="qm-icon">📖</div>
+          <span class="qm-label">Pelajari Materi</span>
+        </a>
+        <a href="simulasi.html" class="qm-card">
+          <div class="qm-icon">🧪</div>
+          <span class="qm-label">Mulai Simulasi</span>
+        </a>
+        <a href="evaluasi.html" class="qm-card">
+          <div class="qm-icon">📝</div>
+          <span class="qm-label">Evaluasi</span>
+        </a>
+        <a href="profil.html" class="qm-card">
+          <div class="qm-icon">👤</div>
+          <span class="qm-label">Profil Saya</span>
+        </a>
+      </div>
+
+      <!-- PROGRESS -->
+      <div class="progress-section">
+        <h3>📈 Progres Belajar</h3>
+        <div class="progress-cards">
+          <div class="prog-card">
+            <div class="prog-card-top">
+              <div class="prog-icon-wrap">📖</div>
+              <span class="prog-label">Materi</span>
+              <span class="prog-pct" id="pctMateri">Selesai</span>
+            </div>
+            <div class="prog-bar-wrap">
+              <div class="prog-bar" id="progMateri" style="width:100%"></div>
+            </div>
+          </div>
+          <div class="prog-card">
+            <div class="prog-card-top">
+              <div class="prog-icon-wrap">🧪</div>
+              <span class="prog-label">Simulasi</span>
+              <span class="prog-pct" id="pctSim">0%</span>
+            </div>
+            <div class="prog-bar-wrap">
+              <div class="prog-bar" id="progSim" style="width:0%"></div>
+            </div>
+          </div>
+          <div class="prog-card">
+            <div class="prog-card-top">
+              <div class="prog-icon-wrap">📝</div>
+              <span class="prog-label">Evaluasi</span>
+              <span class="prog-pct" id="pctEval">Belum</span>
+            </div>
+            <div class="prog-bar-wrap">
+              <div class="prog-bar" id="progEval" style="width:0%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROCESS TIMELINE -->
+      <div class="process-section">
+        <h3>⚙️ Alur Pembuatan Biodiesel</h3>
+        <div class="process-timeline">
+          <div class="pt-track">
+            <div class="pt-step">
+              <div class="pt-circle">1</div>
+              <div class="pt-label">Penyaringan &amp; Pemanasan</div>
+            </div>
+            <div class="pt-line"></div>
+            <div class="pt-step">
+              <div class="pt-circle">2</div>
+              <div class="pt-label">Larutan Metoksida</div>
+            </div>
+            <div class="pt-line"></div>
+            <div class="pt-step">
+              <div class="pt-circle">3</div>
+              <div class="pt-label">Transesterifikasi I 80%</div>
+            </div>
+            <div class="pt-line"></div>
+            <div class="pt-step">
+              <div class="pt-circle">4</div>
+              <div class="pt-label">Pemisahan Tahap I</div>
+            </div>
+            <div class="pt-line"></div>
+            <div class="pt-step">
+              <div class="pt-circle">5</div>
+              <div class="pt-label">Transesterifikasi II 20%</div>
+            </div>
+            <div class="pt-line"></div>
+            <div class="pt-step">
+              <div class="pt-circle">6</div>
+              <div class="pt-label">Pemisahan Tahap II</div>
+            </div>
+            <div class="pt-line"></div>
+            <div class="pt-step">
+              <div class="pt-circle">7</div>
+              <div class="pt-label">Pencucian Biodiesel</div>
+            </div>
+            <div class="pt-line"></div>
+            <div class="pt-step">
+              <div class="pt-circle">8</div>
+              <div class="pt-label">Pemurnian &amp; Pengeringan</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <script src="js/app.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

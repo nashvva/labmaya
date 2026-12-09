@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profil Siswa – BioLab Virtual</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/profil.css" />
+</head>
+<body class="app-page">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon-sm">🧪</div>
+      <span class="brand-text">BioLab<b>Virtual</b></span>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="dashboard.html" class="nav-item"><span class="nav-icon">🏠</span><span class="nav-label">Dashboard</span></a>
+      <a href="materi.html"    class="nav-item"><span class="nav-icon">📖</span><span class="nav-label">Materi</span></a>
+      <a href="simulasi.html"  class="nav-item"><span class="nav-icon">🧪</span><span class="nav-label">Simulasi</span></a>
+      <a href="evaluasi.html"  class="nav-item"><span class="nav-icon">📝</span><span class="nav-label">Evaluasi</span></a>
+      <a href="profil.html"    class="nav-item active"><span class="nav-icon">👤</span><span class="nav-label">Profil Siswa</span></a>
+    </nav>
+    <div class="sidebar-bottom">
+      <button class="btn-logout" onclick="logout()">
+        <span class="nav-icon">🚪</span><span class="nav-label">Logout</span>
+      </button>
+    </div>
+  </aside>
+
+  <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+  <main class="main-content">
+    <header class="topbar">
+      <button class="hamburger" onclick="toggleSidebar()">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="topbar-title">👤 Profil Siswa</div>
+      <div class="topbar-user">
+        <div class="user-avatar" id="userAvatar">A</div>
+        <div class="user-info">
+          <span class="user-name" id="topbarName">Siswa</span>
+          <span class="user-class" id="topbarClass">-</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="page-content">
+      <div class="profil-container">
+
+        <!-- HERO PROFIL -->
+        <div class="profil-hero">
+          <div class="profil-avatar-wrap">
+            <div class="profil-avatar" id="profilAvatar">A</div>
+            <button type="button" class="btn-outline-sm" id="changePhotoBtn">Ganti Foto Profil</button>
+            <input type="file" id="profilePhotoInput" accept="image/*" hidden>
+            <div class="profil-badge" id="profilBadge">Pelajar BioLab</div>
+          </div>
+          <div class="profil-identity">
+            <h2 id="profilNama">Nama Siswa</h2>
+            <label class="profil-title-edit">Title profil
+              <input type="text" id="profileTitleInput" maxlength="40" placeholder="Pelajar BioLab">
+            </label>
+            <div class="profil-tags">
+              <span class="p-tag"><span>🪪</span><span id="profilNIS">NIS: -</span></span>
+              <span class="p-tag"><span>🏫</span><span id="profilRombel">Kelas: -</span></span>
+            </div>
+            <div class="profil-login-time">🕐 Login: <span id="profilLoginTime">-</span></div>
+          </div>
+        </div>
+
+        <!-- PENCAPAIAN -->
+        <div class="achievement-card">
+          <h3>🏅 Pencapaian Belajar</h3>
+          <div class="achievement-grid">
+            <div class="ach-item">
+              <div class="ach-icon">📖</div>
+              <div class="ach-info">
+                <strong>Materi Tersedia</strong>
+                <span>Bisa dipelajari kapan saja</span>
+              </div>
+              <div class="ach-status done">✓</div>
+            </div>
+            <div class="ach-item">
+              <div class="ach-icon">🧪</div>
+              <div class="ach-info">
+                <strong>Simulasi</strong>
+                <span id="achSimText">Belum dimulai</span>
+              </div>
+              <div class="ach-status" id="achSimStatus">○</div>
+            </div>
+            <div class="ach-item">
+              <div class="ach-icon">📝</div>
+              <div class="ach-info">
+                <strong>Evaluasi</strong>
+                <span id="achEvalText">Belum dikerjakan</span>
+              </div>
+              <div class="ach-status" id="achEvalStatus">○</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIWAYAT NILAI -->
+        <div class="score-history-card">
+          <h3>📊 Riwayat Nilai Evaluasi</h3>
+          <div id="scoreHistoryContent">
+            <div class="no-score">
+              <span>📭</span>
+              <p>Kamu belum mengerjakan evaluasi. Pelajari materi dan selesaikan simulasi terlebih dahulu.</p>
+              <a href="evaluasi.html" class="btn-primary sm">Kerjakan Evaluasi</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- INFO PRAKTIKUM -->
+        <div class="subject-card">
+          <h3>📚 Informasi Praktikum</h3>
+          <div class="subject-info-list">
+            <div class="subj-item">
+              <span class="subj-label">Mata Pelajaran</span>
+              <span class="subj-value">PIPAS (Projek IPAS)</span>
+            </div>
+            <div class="subj-item">
+              <span class="subj-label">Topik</span>
+              <span class="subj-value">Pembuatan Biodiesel — Transesterifikasi Dua Tahap</span>
+            </div>
+            <div class="subj-item">
+              <span class="subj-label">Jenis Kegiatan</span>
+              <span class="subj-value">Virtual Laboratory (Simulasi Interaktif)</span>
+            </div>
+            <div class="subj-item">
+              <span class="subj-label">Kompetensi</span>
+              <span class="subj-value">Menganalisis reaksi kimia pembuatan biodiesel dan kaitannya dengan energi terbarukan</span>
+            </div>
+            <div class="subj-item">
+              <span class="subj-label">Tahun Pelajaran</span>
+              <span class="subj-value">2025 / 2026</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- LOGOUT -->
+        <div class="logout-card">
+          <div class="logout-info">
+            <span>💾</span>
+            <div>
+              <strong>Data Tersimpan Otomatis</strong>
+              <p>Progres dan nilai evaluasimu tersimpan di perangkat ini.</p>
+            </div>
+          </div>
+          <button class="btn-logout-full" onclick="logout()">🚪 Logout</button>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <script src="js/app.js"></script>
+  <script src="js/profil.js"></script>
+</body>
+</html>

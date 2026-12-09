@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Evaluasi – BioLab Virtual</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/evaluasi.css" />
+</head>
+<body class="app-page">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon-sm">🧪</div>
+      <span class="brand-text">BioLab<b>Virtual</b></span>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="dashboard.html" class="nav-item"><span class="nav-icon">🏠</span><span class="nav-label">Dashboard</span></a>
+      <a href="materi.html" class="nav-item"><span class="nav-icon">📖</span><span class="nav-label">Materi</span></a>
+      <a href="simulasi.html" class="nav-item"><span class="nav-icon">🧪</span><span class="nav-label">Simulasi</span></a>
+      <a href="evaluasi.html" class="nav-item active"><span class="nav-icon">📝</span><span class="nav-label">Evaluasi</span></a>
+      <a href="profil.html" class="nav-item"><span class="nav-icon">👤</span><span class="nav-label">Profil Siswa</span></a>
+    </nav>
+    <div class="sidebar-bottom">
+      <button class="btn-logout" onclick="logout()">
+        <span class="nav-icon">🚪</span><span class="nav-label">Logout</span>
+      </button>
+    </div>
+  </aside>
+
+  <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+  <main class="main-content">
+    <header class="topbar">
+      <button class="hamburger" onclick="toggleSidebar()">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="topbar-title">📝 Evaluasi Pemahaman</div>
+      <div class="topbar-user">
+        <div class="user-avatar" id="userAvatar">A</div>
+        <div class="user-info">
+          <span class="user-name" id="topbarName">Siswa</span>
+          <span class="user-class" id="topbarClass">-</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="page-content">
+
+      <!-- INTRO SCREEN -->
+      <div id="evalIntro" class="eval-intro">
+        <div class="eval-intro-card">
+          <div class="eval-intro-icon">📋</div>
+          <h2>Evaluasi Pemahaman Biodiesel</h2>
+          <p>Uji pemahamanmu tentang biodiesel dan proses transesterifikasi melalui 15 soal pilihan ganda berikut.</p>
+          <div class="eval-rules">
+            <div class="rule-item"><span>📌</span><span>15 soal pilihan ganda</span></div>
+            <div class="rule-item"><span>⏱️</span><span>Waktu pengerjaan 20 menit</span></div>
+            <div class="rule-item"><span>✅</span><span>Skor dihitung otomatis</span></div>
+            <div class="rule-item"><span>💬</span><span>Pembahasan tersedia setelah submit</span></div>
+          </div>
+          <div class="eval-student-info">
+            <span>Nama: <strong id="introName">-</strong></span>
+            <span>NIS: <strong id="introNIS">-</strong></span>
+            <span>Kelas: <strong id="introClass">-</strong></span>
+          </div>
+          <button class="btn-start-eval" onclick="startEval()">🚀 Mulai Evaluasi</button>
+        </div>
+      </div>
+
+      <!-- QUIZ SCREEN -->
+      <div id="evalQuiz" class="eval-quiz hidden">
+        <div class="eval-timer" id="evalTimer" aria-live="polite">
+          <span>Sisa Waktu</span>
+          <strong>20:00</strong>
+        </div>
+        <!-- Progress -->
+        <div class="quiz-progress-wrap">
+          <div class="quiz-progress-bar">
+            <div class="quiz-progress-fill" id="quizProgressFill" style="width:0%"></div>
+          </div>
+          <span id="quizProgressLabel">Soal 1 dari 15</span>
+        </div>
+
+        <!-- Question navigation dots -->
+        <div class="q-dots" id="qDots"></div>
+
+        <!-- Question Card -->
+        <div class="question-card" id="questionCard">
+          <div class="q-number" id="qNumber">Soal 1</div>
+          <div class="q-text" id="qText"></div>
+          <div class="q-options" id="qOptions"></div>
+        </div>
+
+        <!-- Quiz Navigation -->
+        <div class="quiz-nav">
+          <button class="btn-nav prev" id="qPrevBtn" onclick="prevQuestion()" disabled>← Soal Sebelumnya</button>
+          <span id="qCounter">1 / 15</span>
+          <button class="btn-nav next" id="qNextBtn" onclick="nextQuestion()">Soal Berikutnya →</button>
+        </div>
+
+        <div class="submit-wrap">
+          <div id="submitWarning" class="submit-warning hidden">
+            ⚠️ Kamu belum menjawab semua soal. Pastikan semua soal sudah dijawab sebelum mengirim.
+          </div>
+          <button class="btn-submit-eval" id="submitBtn" onclick="submitEval()">
+            📤 Kirim Jawaban
+          </button>
+        </div>
+      </div>
+
+      <!-- RESULT SCREEN -->
+      <div id="evalResult" class="eval-result hidden">
+        <div class="result-header" id="resultHeader">
+          <div class="result-trophy" id="resultTrophy">🏆</div>
+          <h2 id="resultTitle">Hasil Evaluasi</h2>
+          <p id="resultSubtitle">Kamu telah menyelesaikan evaluasi!</p>
+        </div>
+
+        <div class="score-display">
+          <div class="score-circle" id="scoreCircle">
+            <svg width="160" height="160" viewBox="0 0 160 160">
+              <circle cx="80" cy="80" r="70" fill="none" stroke="#e8f5e9" stroke-width="12"/>
+              <circle cx="80" cy="80" r="70" fill="none" stroke="#4caf50" stroke-width="12"
+                      stroke-dasharray="440" stroke-dashoffset="440"
+                      stroke-linecap="round" transform="rotate(-90 80 80)"
+                      id="scoreArc" style="transition: stroke-dashoffset 1.5s ease"/>
+            </svg>
+            <div class="score-value-wrap">
+              <span class="score-value" id="scoreValue">0</span>
+              <span class="score-max">/100</span>
+            </div>
+          </div>
+          <div class="score-stats">
+            <div class="stat-box correct">
+              <span class="stat-num" id="statCorrect">0</span>
+              <span>Benar ✅</span>
+            </div>
+            <div class="stat-box wrong">
+              <span class="stat-num" id="statWrong">0</span>
+              <span>Salah ❌</span>
+            </div>
+            <div class="stat-box total">
+              <span class="stat-num">15</span>
+              <span>Total Soal 📋</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="result-message" id="resultMessage"></div>
+
+        <div class="result-actions">
+          <button class="btn-review" onclick="showReview()">📖 Lihat Pembahasan</button>
+          <button class="btn-retry" onclick="retryEval()">🔄 Ulangi Evaluasi</button>
+          <a href="dashboard.html" class="btn-outline-sm">🏠 Kembali ke Dashboard</a>
+        </div>
+
+        <!-- PEMBAHASAN -->
+        <div id="reviewSection" class="review-section hidden">
+          <h3>📚 Pembahasan Jawaban</h3>
+          <div id="reviewList"></div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <script src="js/app.js"></script>
+  <script src="js/evaluasi.js"></script>
+</body>
+</html>

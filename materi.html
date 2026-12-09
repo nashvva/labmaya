@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Materi – BioLab Virtual</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/materi.css" />
+</head>
+<body class="app-page">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon-sm">🧪</div>
+      <span class="brand-text">BioLab<b>Virtual</b></span>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="dashboard.html" class="nav-item">
+        <span class="nav-icon">🏠</span><span class="nav-label">Dashboard</span>
+      </a>
+      <a href="materi.html" class="nav-item active">
+        <span class="nav-icon">📖</span><span class="nav-label">Materi</span>
+      </a>
+      <a href="simulasi.html" class="nav-item">
+        <span class="nav-icon">🧪</span><span class="nav-label">Simulasi</span>
+      </a>
+      <a href="evaluasi.html" class="nav-item">
+        <span class="nav-icon">📝</span><span class="nav-label">Evaluasi</span>
+      </a>
+      <a href="profil.html" class="nav-item">
+        <span class="nav-icon">👤</span><span class="nav-label">Profil Siswa</span>
+      </a>
+    </nav>
+    <div class="sidebar-bottom">
+      <button class="btn-logout" onclick="logout()">
+        <span class="nav-icon">🚪</span><span class="nav-label">Logout</span>
+      </button>
+    </div>
+  </aside>
+
+  <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+  <main class="main-content">
+    <header class="topbar">
+      <button class="hamburger" onclick="toggleSidebar()">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="topbar-title">📖 Materi Biodiesel</div>
+      <div class="topbar-user">
+        <div class="user-avatar" id="userAvatar">A</div>
+        <div class="user-info">
+          <span class="user-name" id="topbarName">Siswa</span>
+          <span class="user-class" id="topbarClass">-</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="page-content">
+
+      <!-- HERO -->
+      <div class="materi-hero">
+        <div class="materi-hero-tag">📚 PIPAS · Kimia Teknologi</div>
+        <h1>Materi Pembuatan Biodiesel</h1>
+        <p>Pelajari konsep biodiesel, reaksi transesterifikasi, bahan baku, alat laboratorium, dan tujuan pembelajaran sebelum memulai simulasi.</p>
+      </div>
+
+      <!-- TAB NAVIGATION -->
+      <div class="materi-tabs" id="materiTabs">
+        <button class="tab-btn active" onclick="showTab('biodiesel')">🌿 Biodiesel</button>
+        <button class="tab-btn" onclick="showTab('transester')">⚗️ Transesterifikasi</button>
+        <button class="tab-btn" onclick="showTab('bahan')">🧴 Bahan Baku</button>
+        <button class="tab-btn" onclick="showTab('tujuan')">🎯 Tujuan Belajar</button>
+      </div>
+
+      <!-- TAB: BIODIESEL -->
+      <div class="tab-panel active" id="tab-biodiesel">
+        <div class="materi-grid">
+          <div class="materi-card pink">
+            <div class="mc-icon">🌻</div>
+            <h4>Apa itu Biodiesel?</h4>
+            <p>Biodiesel adalah bahan bakar nabati (biofuel) yang dibuat dari minyak tumbuhan atau lemak hewani. Biodiesel merupakan ester metil asam lemak (FAME — Fatty Acid Methyl Ester) yang dapat digunakan sebagai pengganti solar berbahan fosil.</p>
+          </div>
+          <div class="materi-card green">
+            <div class="mc-icon">🌍</div>
+            <h4>Biodiesel & Lingkungan</h4>
+            <p>Biodiesel bersifat dapat diperbaharui (renewable). Tanaman yang menjadi sumber biodiesel menyerap CO₂ saat tumbuh, sehingga emisi karbon bersih lebih rendah dibanding solar fosil. Biodiesel juga mengandung sulfur lebih sedikit dan lebih mudah terurai (biodegradable).</p>
+          </div>
+          <div class="materi-card purple">
+            <div class="mc-icon">⚡</div>
+            <h4>Keunggulan Biodiesel</h4>
+            <p>Angka setana (cetane number) lebih tinggi dari solar → pembakaran lebih sempurna. Flash point > 100°C (lebih aman). Dapat dicampur dengan solar (B20 = 20% biodiesel). Memperpanjang umur mesin diesel karena sifat pelumas yang lebih baik.</p>
+          </div>
+          <div class="materi-card teal">
+            <div class="mc-icon">🏭</div>
+            <h4>Indonesia & Biodiesel</h4>
+            <p>Indonesia adalah produsen biodiesel terbesar di dunia berkat melimpahnya kebun kelapa sawit. Kebijakan mandatori B30 (campuran 30% biodiesel) telah diterapkan pemerintah untuk mengurangi impor solar dan mendukung ketahanan energi nasional.</p>
+          </div>
+        </div>
+        <div class="note-box tip">
+          <span>💡</span>
+          <p>Biodiesel berbeda dengan bioetanol. Biodiesel digunakan untuk mesin diesel, sedangkan bioetanol untuk mesin bensin (Otto).</p>
+        </div>
+      </div>
+
+      <!-- TAB: TRANSESTERIFIKASI -->
+      <div class="tab-panel" id="tab-transester">
+
+        <!-- PENJELASAN KONSEP -->
+        <div class="txr-intro-card">
+          <div class="txr-intro-icon">⚗️</div>
+          <div>
+            <h3>Apa itu Transesterifikasi?</h3>
+            <p>Transesterifikasi adalah reaksi kimia antara <strong>ester</strong> (trigliserida dalam minyak nabati) dengan <strong>alkohol</strong> (metanol) menggunakan <strong>katalis basa</strong> (NaOH atau KOH), menghasilkan <strong>alkil ester (biodiesel)</strong> dan <strong>gliserol</strong> sebagai produk samping.</p>
+          </div>
+        </div>
+
+        <!-- PERSAMAAN REAKSI LENGKAP -->
+        <div class="reaksi-box">
+          <h4>📐 Persamaan Reaksi Kimia Lengkap</h4>
+          <div class="rxn-equation-full">
+            <div class="rxn-eq-row">
+              <div class="rxn-molecule-box reactant-box">
+                <div class="rxn-mol-symbol">CH₂–OOC–R₁<br/>CH–OOC–R₂<br/>CH₂–OOC–R₃</div>
+                <div class="rxn-mol-name">Trigliserida<br/><span>(Minyak Nabati)</span></div>
+              </div>
+              <div class="rxn-op">+</div>
+              <div class="rxn-molecule-box reactant-box">
+                <div class="rxn-mol-symbol">3 CH₃OH</div>
+                <div class="rxn-mol-name">Metanol</div>
+              </div>
+              <div class="rxn-arrow-box">
+                <div class="rxn-arrow-line">⟶</div>
+                <div class="rxn-arrow-cat">NaOH / KOH<br/>55–65°C</div>
+              </div>
+              <div class="rxn-molecule-box product-box">
+                <div class="rxn-mol-symbol">R₁–COOCH₃<br/>R₂–COOCH₃<br/>R₃–COOCH₃</div>
+                <div class="rxn-mol-name">3 Metil Ester<br/><span>(Biodiesel / FAME)</span></div>
+              </div>
+              <div class="rxn-op">+</div>
+              <div class="rxn-molecule-box product-box">
+                <div class="rxn-mol-symbol">CH₂–OH<br/>CH–OH<br/>CH₂–OH</div>
+                <div class="rxn-mol-name">Gliserol<br/><span>(Produk Samping)</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="rxn-eq-note">
+            <span>📌</span> R₁, R₂, R₃ = rantai asam lemak (misalnya asam palmitat C₁₅H₃₁, asam oleat C₁₇H₃₃). Satu molekul trigliserida + tiga molekul metanol menghasilkan <strong>tiga molekul metil ester</strong> + satu molekul gliserol.
+          </div>
+        </div>
+
+        <!-- MEKANISME REAKSI -->
+        <div class="reaksi-box">
+          <h4>🔬 Mekanisme Reaksi (3 Langkah)</h4>
+          <div class="mechanism-steps">
+            <div class="mech-step">
+              <div class="mech-step-num">1</div>
+              <div class="mech-step-body">
+                <strong>Trigliserida → Digliserida</strong>
+                <p>Satu gugus ester pada trigliserida diserang oleh ion metoksida (CH₃O⁻). Satu molekul metil ester (R₁COOCH₃) lepas, menghasilkan <em>digliserida</em>.</p>
+                <div class="mech-eq">
+                  <span class="mech-reactant">Trigliserida + CH₃O⁻</span>
+                  <span class="mech-arrow">→</span>
+                  <span class="mech-product">Digliserida + R₁COOCH₃</span>
+                </div>
+              </div>
+            </div>
+            <div class="mech-step">
+              <div class="mech-step-num">2</div>
+              <div class="mech-step-body">
+                <strong>Digliserida → Monogliserida</strong>
+                <p>Ion metoksida menyerang ester kedua pada digliserida. Satu molekul metil ester lagi terbentuk, menghasilkan <em>monogliserida</em>.</p>
+                <div class="mech-eq">
+                  <span class="mech-reactant">Digliserida + CH₃O⁻</span>
+                  <span class="mech-arrow">→</span>
+                  <span class="mech-product">Monogliserida + R₂COOCH₃</span>
+                </div>
+              </div>
+            </div>
+            <div class="mech-step">
+              <div class="mech-step-num">3</div>
+              <div class="mech-step-body">
+                <strong>Monogliserida → Gliserol</strong>
+                <p>Ion metoksida menyerang ester terakhir. Metil ester ketiga terbentuk dan digliserida berubah menjadi <em>gliserol bebas</em>.</p>
+                <div class="mech-eq">
+                  <span class="mech-reactant">Monogliserida + CH₃O⁻</span>
+                  <span class="mech-arrow">→</span>
+                  <span class="mech-product">Gliserol + R₃COOCH₃</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- MENGAPA DUA TAHAP -->
+        <div class="reaksi-box two-stage-box">
+          <h4>🔄 Mengapa Transesterifikasi Dilakukan Dua Tahap?</h4>
+
+          <div class="two-stage-compare">
+            <div class="stage-col stage-col-1">
+              <div class="stage-col-header">
+                <span class="stage-num-badge">Tahap I</span>
+                <strong>Konversi Utama</strong>
+              </div>
+              <ul class="stage-col-list">
+                <li>✅ Minyak + Metanol 20 mL + NaOH 1 g</li>
+                <li>✅ Suhu 60°C, aduk 60–90 menit</li>
+                <li>✅ ~80–90% trigliserida terkonversi</li>
+                <li>⚠️ Biodiesel masih bercampur gliserol</li>
+                <li>⚠️ Gliserol <strong>wajib dipisahkan</strong> dulu!</li>
+              </ul>
+            </div>
+
+            <div class="stage-why">
+              <div class="stage-why-icon">🤔</div>
+              <p>Gliserol hasil tahap I menghambat kesetimbangan reaksi. Jika tidak dibuang, tahap II tidak efektif.</p>
+              <div class="kesetimbangan">
+                <span>Kesetimbangan Le Chatelier:</span>
+                <em>Membuang produk (gliserol) → reaksi bergeser ke kanan → lebih banyak biodiesel!</em>
+              </div>
+            </div>
+
+            <div class="stage-col stage-col-2">
+              <div class="stage-col-header">
+                <span class="stage-num-badge stage-num-green">Tahap II</span>
+                <strong>Pemurnian Konversi</strong>
+              </div>
+              <ul class="stage-col-list">
+                <li>✅ Biodiesel kasar + Metanol 20 mL + NaOH 1 g baru</li>
+                <li>✅ Suhu 60°C, aduk 30–60 menit</li>
+                <li>✅ Konversi total mencapai <strong>&gt;98%</strong></li>
+                <li>✅ Gliserol baru dipisahkan kembali</li>
+                <li>✅ Biodiesel jauh lebih murni</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="conversion-chart">
+            <div class="conv-bar-label">Konversi Biodiesel</div>
+            <div class="conv-bar-row">
+              <span class="conv-bar-name">1 Tahap saja</span>
+              <div class="conv-bar-track">
+                <div class="conv-bar-fill conv-single" style="width:82%">~82%</div>
+              </div>
+            </div>
+            <div class="conv-bar-row">
+              <span class="conv-bar-name">2 Tahap (optimal)</span>
+              <div class="conv-bar-track">
+                <div class="conv-bar-fill conv-double" style="width:98%">&gt;98%</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- KONDISI OPTIMAL -->
+        <div class="conditions-grid">
+          <div class="condition-card">
+            <div class="cond-icon">🌡️</div>
+            <div class="cond-label">Suhu Reaksi</div>
+            <div class="cond-value">55°C – 65°C</div>
+            <div class="cond-note">Di bawah titik didih metanol (64,7°C) agar tidak menguap</div>
+          </div>
+          <div class="condition-card">
+            <div class="cond-icon">⏱️</div>
+            <div class="cond-label">Waktu Reaksi</div>
+            <div class="cond-value">60 – 90 menit</div>
+            <div class="cond-note">Tahap I lebih lama; tahap II bisa 30–60 menit</div>
+          </div>
+          <div class="condition-card">
+            <div class="cond-icon">⚗️</div>
+            <div class="cond-label">Rasio Molar</div>
+            <div class="cond-value">1 : 6</div>
+            <div class="cond-note">Minyak : Metanol — kelebihan metanol mendorong reaksi ke kanan</div>
+          </div>
+          <div class="condition-card">
+            <div class="cond-icon">🧂</div>
+            <div class="cond-label">Katalis NaOH</div>
+            <div class="cond-value">0,5 – 1%</div>
+            <div class="cond-note">Persen berat terhadap minyak; terlalu banyak → pembentukan sabun</div>
+          </div>
+          <div class="condition-card">
+            <div class="cond-icon">🌀</div>
+            <div class="cond-label">Pengadukan</div>
+            <div class="cond-value">400 – 600 rpm</div>
+            <div class="cond-note">Menjaga campuran homogen agar reaksi merata dan cepat</div>
+          </div>
+          <div class="condition-card">
+            <div class="cond-icon">💧</div>
+            <div class="cond-label">Kadar Air Minyak</div>
+            <div class="cond-value">&lt; 0,1%</div>
+            <div class="cond-note">Air berlebih menyebabkan saponifikasi (terbentuk sabun, bukan biodiesel)</div>
+          </div>
+        </div>
+
+        <div class="note-box warn">
+          <span>⚠️</span>
+          <p><strong>Hati-hati saponifikasi!</strong> Jika minyak mengandung banyak asam lemak bebas (FFA &gt; 2%) atau air, NaOH akan bereaksi dengan asam lemak membentuk <em>sabun</em> alih-alih biodiesel. Minyak jelantah perlu praolah dengan esterifikasi asam (H₂SO₄) sebelum transesterifikasi basa.</p>
+        </div>
+
+        <div class="note-box tip">
+          <span>💡</span>
+          <p><strong>Kesimpulan:</strong> Transesterifikasi dua tahap meningkatkan rendemen biodiesel secara signifikan karena prinsip kesetimbangan kimia Le Chatelier — membuang gliserol mendorong reaksi berjalan lebih sempurna ke arah produk.</p>
+        </div>
+
+      </div>
+
+      <!-- TAB: BAHAN BAKU -->
+      <div class="tab-panel" id="tab-bahan">
+        <div class="bahan-table-wrap">
+          <table class="bahan-table">
+            <thead>
+              <tr>
+                <th>Bahan</th>
+                <th>Rumus / Sumber</th>
+                <th>Fungsi</th>
+                <th>Sifat Penting</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>🌻 Minyak Nabati</td>
+                <td>Trigliserida (C₃H₅(OOCR)₃) · Kelapa sawit, jarak, jelantah</td>
+                <td>Reaktan utama — sumber asam lemak pembentuk biodiesel</td>
+                <td>Cair, kuning, tidak berbau menyengat, tidak berbahaya</td>
+              </tr>
+              <tr>
+                <td>🧪 Metanol (CH₃OH)</td>
+                <td>Alkohol sederhana · Dibuat dari gas sintesis</td>
+                <td>Reaktan — bereaksi dengan trigliserida membentuk metil ester</td>
+                <td>Mudah terbakar, beracun jika tertelan, titik didih 64,7°C</td>
+              </tr>
+              <tr>
+                <td>⚗️ Natrium Hidroksida (NaOH)</td>
+                <td>Basa kuat, pelet putih</td>
+                <td>Katalis basa — mempercepat reaksi transesterifikasi</td>
+                <td>Korosif, higroskopis, reaksi dengan metanol bersifat eksotermis</td>
+              </tr>
+              <tr>
+                <td>💧 Aquades (H₂O)</td>
+                <td>Air murni bebas mineral</td>
+                <td>Mencuci biodiesel dari sisa katalis, sabun, dan metanol</td>
+                <td>Aman, tidak berbahaya, digunakan hangat (40–50°C)</td>
+              </tr>
+              <tr>
+                <td>🧂 Kalium Hidroksida (KOH)</td>
+                <td>Basa kuat alternatif</td>
+                <td>Katalis basa alternatif pengganti NaOH</td>
+                <td>Lebih mudah larut dari NaOH, korosif, digunakan 1,1× berat NaOH</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="note-box pink">
+          <span>🧮</span>
+          <p><strong>Rasio standar laboratorium (100 mL minyak):</strong> Metanol 20 mL · NaOH 1 gram · Aquades 50 mL × 3 kali cucian. Rasio ini mengacu pada rasio molar stoikiometri 1:6 (minyak:metanol).</p>
+        </div>
+      </div>
+
+      <!-- TAB: TUJUAN PEMBELAJARAN -->
+      <div class="tab-panel" id="tab-tujuan">
+        <div class="tujuan-list">
+          <div class="tujuan-item">
+            <div class="tj-num">01</div>
+            <div>
+              <strong>Memahami Konsep Biodiesel</strong>
+              <p>Siswa mampu menjelaskan pengertian, sumber, keunggulan, dan peran biodiesel sebagai energi terbarukan dalam ketahanan energi nasional.</p>
+            </div>
+          </div>
+          <div class="tujuan-item">
+            <div class="tj-num">02</div>
+            <div>
+              <strong>Memahami Prinsip Transesterifikasi Dua Tahap</strong>
+              <p>Siswa mampu mendeskripsikan mekanisme reaksi transesterifikasi tahap I dan tahap II, beserta alasan mengapa proses dua tahap menghasilkan biodiesel lebih murni.</p>
+            </div>
+          </div>
+          <div class="tujuan-item">
+            <div class="tj-num">03</div>
+            <div>
+              <strong>Mengidentifikasi Alat dan Bahan Laboratorium</strong>
+              <p>Siswa mampu menyebutkan nama, fungsi, dan cara penggunaan alat serta bahan kimia yang digunakan dalam pembuatan biodiesel.</p>
+            </div>
+          </div>
+          <div class="tujuan-item">
+            <div class="tj-num">04</div>
+            <div>
+              <strong>Mendeskripsikan Tahapan Proses</strong>
+              <p>Siswa mampu menjelaskan setiap tahap proses pembuatan biodiesel secara sistematis: persiapan, reaksi dua tahap, pemisahan fase, pencucian, dan pengeringan.</p>
+            </div>
+          </div>
+          <div class="tujuan-item">
+            <div class="tj-num">05</div>
+            <div>
+              <strong>Menerapkan Keselamatan Kerja</strong>
+              <p>Siswa memahami prosedur keselamatan kerja (K3) di laboratorium kimia, terutama saat menangani bahan kimia berbahaya seperti metanol dan NaOH.</p>
+            </div>
+          </div>
+          <div class="tujuan-item">
+            <div class="tj-num">06</div>
+            <div>
+              <strong>Menganalisis Hasil dan Kualitas</strong>
+              <p>Siswa mampu mengidentifikasi indikator kualitas biodiesel (warna, viskositas, angka setana, kadar air) dan memahami hubungannya dengan proses produksi.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="note-box tip" style="margin-top:20px">
+          <span>📌</span>
+          <p><strong>Kompetensi Dasar (KD):</strong> Menganalisis reaksi kimia pembuatan biodiesel dan kaitannya dengan pengembangan energi terbarukan — Mata Pelajaran PIPAS.</p>
+        </div>
+
+        <div style="margin-top:20px; display:flex; gap:12px; flex-wrap:wrap;">
+          <a href="simulasi.html" class="btn-primary">🧪 Mulai Simulasi</a>
+          <a href="evaluasi.html" class="btn-outline">📝 Kerjakan Evaluasi</a>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <script src="js/app.js"></script>
+  <script src="js/materi.js"></script>
+</body>
+</html>

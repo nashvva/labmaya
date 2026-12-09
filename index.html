@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BioLab Virtual – Login</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/login.css" />
+</head>
+<body class="login-page">
+
+  <div class="login-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <div class="login-container">
+
+    <!-- LEFT PANEL -->
+    <div class="login-left">
+      <div class="login-brand">
+        <div class="brand-icon">&#9879;</div>
+        <h1>BioLab<span>Virtual</span></h1>
+      </div>
+      <h2>Laboratorium Maya<br/>Pembuatan Biodiesel</h2>
+      <p>Platform pembelajaran interaktif berbasis virtual laboratory untuk siswa SMK. Pelajari proses transesterifikasi minyak jelantah menjadi biodiesel secara aman.</p>
+      <div class="login-features">
+        <div class="feature-item">
+          <span class="feat-dot"></span> Simulasi 8 Tahap Interaktif
+        </div>
+        <div class="feature-item">
+          <span class="feat-dot"></span> Evaluasi Otomatis & Pembahasan
+        </div>
+        <div class="feature-item">
+          <span class="feat-dot"></span> Materi Energi Terbarukan
+        </div>
+        <div class="feature-item">
+          <span class="feat-dot"></span> Progress Tersimpan Otomatis
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT PANEL -->
+    <div class="login-right">
+      <div class="login-card">
+        <div class="login-header">
+          <h3>Masuk Praktikum</h3>
+          <p>Isi data dirimu untuk memulai sesi laboratorium virtual</p>
+        </div>
+
+        <form id="loginForm" novalidate>
+
+          <div class="form-group" id="fg-nama">
+            <label for="nama">Nama Lengkap</label>
+            <input type="text" id="nama" name="nama" placeholder="Contoh: Andi Pratama" autocomplete="off" />
+            <span class="form-error" id="err-nama"></span>
+          </div>
+
+          <div class="form-group" id="fg-nis">
+            <label for="nis">NIS (Nomor Induk Siswa)</label>
+            <input type="text" id="nis" name="nis" placeholder="Contoh: 12611978" autocomplete="off" inputmode="numeric" />
+            <span class="form-error" id="err-nis"></span>
+          </div>
+
+          <div class="form-group" id="fg-rombel">
+            <label for="rombel">Kelas / Rombel</label>
+            <select id="rombel" name="rombel">
+              <option value="">-- Pilih Kelas --</option>
+              <option value="X PPLG 1">X PPLG 1</option>
+              <option value="X PPLG 2">X PPLG 2</option>
+              <option value="X PPLG 3">X PPLG 3</option>
+              <option value="X PPLG 4">X PPLG 4</option>
+            </select>
+            <span class="form-error" id="err-rombel"></span>
+          </div>
+
+          <button type="submit" class="btn-login" id="btnLogin">
+            <span class="btn-text">Masuk Laboratorium</span>
+            <span class="btn-loader hidden"></span>
+          </button>
+        </form>
+
+        <div class="login-footer-note">
+          <p>Simulasi bersifat edukatif — tidak menggunakan bahan kimia nyata</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // Apply saved theme before render
+    (function(){
+      const t = localStorage.getItem('biolab_theme') || 'light';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <script src="js/login.js"></script>
+</body>
+</html>
